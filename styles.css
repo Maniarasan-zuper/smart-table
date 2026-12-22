@@ -250,6 +250,12 @@ select.smart-table-filter-input {
   color: var(--text-normal);
   box-sizing: border-box;
 }
+/* Form controls don't inherit text-align (the browser and Obsidian set it on
+   input/textarea directly), so pull the column alignment down from the <td>.
+   Two classes outrank Obsidian's `input[type=…]` / `textarea` rules. */
+.smart-table-grid .smart-table-cell-input {
+  text-align: inherit;
+}
 .smart-table-cell-input:focus {
   outline: none;
   box-shadow: inset 0 0 0 2px var(--text-accent);

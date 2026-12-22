@@ -1367,8 +1367,8 @@ function renderTable(app, source, el, persistFn) {
 
   function renderCell(td, col, row) {
     const val = row.cells[col.id];
-    // text-align is inherited, so setting it on the cell aligns inputs, the
-    // textarea's text, pills, and the checkbox alike.
+    // Set alignment on the cell; pills and the checkbox inherit it, and
+    // styles.css makes inputs/textareas (which don't inherit by default) follow.
     if (col.align) td.style.textAlign = col.align;
     // Re-render just this cell (no full table rebuild) — used after value
     // edits so the table doesn't flicker or lose scroll position.
